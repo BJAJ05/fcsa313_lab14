@@ -84,7 +84,7 @@ def password_strength(pw):
 
 ## 2. Туршилт: ЗӨВХӨН код, docstring-гүй (tests_ai_code_only/)
 
-- AI: ChatGPT (OpenAI), chatgpt.com
+- AI: ChatGPT (Free tier)
 - Огноо: 2026-12-18
 - Оролт: зөвхөн хоёр функцийн код. Спецификацийн docstring-ийг өгөөгүй.
 - Гаралт: [tests_ai_code_only/test_validators.py](../tests_ai_code_only/test_validators.py). Тестийн кодыг засваргүй хадгалсан.

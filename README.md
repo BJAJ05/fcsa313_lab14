@@ -89,3 +89,33 @@ Version 1.62.1
 ChatGPT-д зөвхөн кодыг (docstring-гүй) өгөхөд бичсэн 27 тест засахаас өмнөх код дээр бүгд ногоон гарч, нэг ч зөрүү илрүүлээгүй ([results/pytest-ai-code-only.txt](results/pytest-ai-code-only.txt)). ChatGPT `"user@"`, `"@example.com"` True буцаадгийг тайлбартаа анзаарсан ч спецификаци байхгүй тул кодыг үнэн гэж үзээд `is_valid_email("user@") is True` гэж алдааг баталгаажуулсан. Харин спецификаци + код өгөхөд Claude-ын тестүүд яг эдгээр зөрүү дээр 6 удаа унасан нь "AI юуг үнэн гэж үзэх нь оролтоос хамаардаг" гэсэн Лекц 14-ийн санааг харуулж байна.
 
 Нэмэлт ажиглалт: засварын дараа code-only тестүүдээс 3 нь унасан ([results/pytest-ai-code-only-after-fix.txt](results/pytest-ai-code-only-after-fix.txt)). 1 нь зассан алдааг (`"user@"`) регресс гэж мэдээлсэн, 2 нь str биш оролтод `TypeError`-ын оронд `AttributeError` гарах болсныг барьсан, өөрөөр хэлбэл спецификацид байхгүй хэрэгжүүлэлтийн нарийн зүйлийг царцаасан. Мөн `test_password_strength_returns_expected_result_for_length_8` хүлээгдэх утгаа кодтой ижил томьёогоор тооцдог тул (oracle = хэрэгжүүлэлт) алдаа барих чадваргүй.
+
+## Ажил 3: Self-healing ба семантик локатор
+
+- AI: Claude Opus 5.5. Prompt, AI-ийн санал болон шалгалт: [prompts/ajil3.md](prompts/ajil3.md). Тестүүд: [tests_pw/login.spec.ts](tests_pw/login.spec.ts).
+
+| Байдал                       | Команд                                                  | Үр дүн                  | Файл                                                     |
+| ---------------------------- | ------------------------------------------------------- | ----------------------- | -------------------------------------------------------- |
+| v1, `#loginBtn`              | `npx playwright test`                                   | 1 passed                | [results/pw-v1.txt](results/pw-v1.txt)                   |
+| v2, `#loginBtn`              | `DEMO=demo-v2.html npx playwright test`                 | 1 failed (TimeoutError) | [results/pw-v2-broken.txt](results/pw-v2-broken.txt)     |
+| v2, AI засвар (self-healing) | `DEMO=demo-v2.html npx playwright test -g self-healing` | 1 passed                | [results/pw-v2-healed.txt](results/pw-v2-healed.txt)     |
+| v1, семантик                 | `npx playwright test -g семантик`                       | 1 passed                | [results/pw-semantic-v1.txt](results/pw-semantic-v1.txt) |
+| v2, семантик                 | `DEMO=demo-v2.html npx playwright test -g семантик`     | 1 passed                | [results/pw-semantic-v2.txt](results/pw-semantic-v2.txt) |
+
+### Эвдрэлийн мессеж (v2)
+
+```
+TimeoutError: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('#loginBtn')
+```
+
+v2-д товчны `id="loginBtn"` устаж, оронд нь `class="btn btn-primary"` болсон тул id локатор 10 секунд (`actionTimeout`) хүлээгээд унасан.
+
+### AI-ийн локаторын санал
+
+AI v2-ийн DOM-оос гурван локатор санал болгов: `form.auth-form button[type="submit"]` (итгэлцэл 0.93), `button.btn-primary` (0.85), `text=Нэвтрэх` (0.60). Тестэд хамгийн өндөр итгэлцэлтэй №1-ийг хэрэглэв. Санал бүрийг `locator.count()`-оор шалгахад №1, №2 нь v2-д яг 1, v1-д 0 элемент олсон. `text=Нэвтрэх` нь v1-д 2 элементэд (гарчиг ба товч) таарсан нь AI-ийн өгсөн бага итгэлцлийг баталсан.
+
+### Харьцуулалт: self-healing засвар vs семантик локатор
+
+Self-healing засвар эвдрэл гарсны дараа ажилладаг: AI-ийн санал болгосон `form.auth-form button[type="submit"]` v2 дээр ногоон гарсан ч v1 дээр 0 элемент олдог, өөрөөр хэлбэл засвар нь шинэ CSS бүтцэд (`auth-form` класс) дахин уягдсан тул дараагийн дизайны өөрчлөлтөд дахин эвдэрнэ. Харин семантик `getByRole('button', { name: 'Нэвтрэх' })` нь хэрэглэгчийн хардаг утгаар (role + нэр) хайдаг тул нэг ч мөр өөрчлөгдөлгүй v1, v2 хоёуланд ногоон гарсан. Self-healing нь id/CSS-ээр бичигдсэн том, хуучин тестийн сантай эсвэл role, нэр нь тодорхойгүй элементтэй (icon товч, canvas) үед илүү ашигтай, гэхдээ AI буруу элементэд "эдгэх" (жишээ нь v1 дээр `text=Нэвтрэх` гарчигт таарах) эрсдэлтэй тул саналыг заавал хүн хянах ёстой. Семантик локатор шинэ тест бичихэд илүү тохиромжтой, харин товчны текст өөрчлөгдөх ("Нэвтрэх" → "Үргэлжлүүлэх") эсвэл олон хэлтэй UI-д эвдэрч болно. Иймээс "урьдчилан сэргийлэлт > эмчилгээ" гэдэгтэй санал нийлж байна: семантик локатор эвдрэлийн шалтгааныг арилгадаг бол self-healing зөвхөн шинж тэмдгийг дараа нь засдаг тул хуучин тестүүдэд нөөц хэрэгсэл болгон хэрэглэх нь зөв.
