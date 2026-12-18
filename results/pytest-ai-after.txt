@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/bjaj/Uni/4A/F.CSA313/fcsa313_lab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bjaj/Uni/4A/F.CSA313/fcsa313_lab14
+configfile: pyproject.toml
+collecting ... collected 29 items
+
+tests_ai/test_validators.py::test_E0_valid_email_accepted[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::test_E0_valid_email_accepted[first.last@mail.example.org] PASSED [  6%]
+tests_ai/test_validators.py::test_E0_valid_email_accepted[a@b.co] PASSED [ 10%]
+tests_ai/test_validators.py::test_E1_no_at_sign_rejected PASSED          [ 13%]
+tests_ai/test_validators.py::test_E1_two_adjacent_at_signs_rejected PASSED [ 17%]
+tests_ai/test_validators.py::test_E1_two_separate_at_signs_rejected PASSED [ 20%]
+tests_ai/test_validators.py::test_E2_domain_without_dot_rejected PASSED  [ 24%]
+tests_ai/test_validators.py::test_E2_dot_only_in_local_part_rejected PASSED [ 27%]
+tests_ai/test_validators.py::test_E2_boundary_single_dot_in_domain_accepted PASSED [ 31%]
+tests_ai/test_validators.py::test_E2_dot_right_after_at_accepted_per_literal_spec PASSED [ 34%]
+tests_ai/test_validators.py::test_E3_empty_local_part_rejected PASSED    [ 37%]
+tests_ai/test_validators.py::test_E3_boundary_one_char_local_part_accepted PASSED [ 41%]
+tests_ai/test_validators.py::test_E4_test_com_domain_rejected PASSED     [ 44%]
+tests_ai/test_validators.py::test_E4_test_com_domain_uppercase_rejected PASSED [ 48%]
+tests_ai/test_validators.py::test_E4_similar_but_different_domain_accepted[user@mytest.com] PASSED [ 51%]
+tests_ai/test_validators.py::test_E4_similar_but_different_domain_accepted[user@test.co] PASSED [ 55%]
+tests_ai/test_validators.py::test_E4_similar_but_different_domain_accepted[user@test.com.mn] PASSED [ 58%]
+tests_ai/test_validators.py::test_E4_similar_but_different_domain_accepted[test.com@example.com] PASSED [ 62%]
+tests_ai/test_validators.py::test_E_empty_string_rejected_without_exception PASSED [ 65%]
+tests_ai/test_validators.py::test_P1_short_password_is_weak[] PASSED     [ 68%]
+tests_ai/test_validators.py::test_P1_short_password_is_weak[a] PASSED    [ 72%]
+tests_ai/test_validators.py::test_P1_short_password_is_weak[abc12] PASSED [ 75%]
+tests_ai/test_validators.py::test_P1_boundary_length_7_with_letter_and_digit_is_weak PASSED [ 79%]
+tests_ai/test_validators.py::test_P2_boundary_length_8_letters_only_is_medium PASSED [ 82%]
+tests_ai/test_validators.py::test_P2_boundary_length_8_digits_only_is_medium PASSED [ 86%]
+tests_ai/test_validators.py::test_P2_symbols_only_is_medium PASSED       [ 89%]
+tests_ai/test_validators.py::test_P3_boundary_length_8_letter_and_digit_is_strong PASSED [ 93%]
+tests_ai/test_validators.py::test_P3_long_mixed_password_is_strong PASSED [ 96%]
+tests_ai/test_validators.py::test_P3_cyrillic_letters_count_as_letters PASSED [100%]
+
+============================== 29 passed in 0.03s ==============================
