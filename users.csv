@@ -1,0 +1,21 @@
+name,email,age,country,role
+Ganzorig Altankhuyag,ganzorig.a@example.com,41,Mongolia,admin
+Clara Johansson,clara.johansson@example.org,33,Sweden,editor
+Hiroshi Tanaka,hiroshi.tanaka@example.net,57,Japan,viewer
+Chiamaka Eze,chiamaka.eze@example.com,26,Nigeria,user
+Julien Garnier,julien.garnier@example.org,38,France,user
+Ananya Iyer,ananya.iyer@example.net,24,India,editor
+Valeria Torres,valeria.torres@example.com,31,Mexico,user
+Felix Hartmann,felix.hartmann@example.org,49,Germany,viewer
+Enkhjargal Purev,enkhjargal.purev@example.net,35,Mongolia,user
+Rafael Mendes,rafael.mendes@example.com,44,Brazil,admin
+Giulia Marchetti,giulia.marchetti@example.org,28,Italy,user
+Ciaran Doyle,ciaran.doyle@example.net,52,Ireland,editor
+Seo-yeon Choi,seoyeon.choi@example.com,30,South Korea,user
+Katarzyna Wojcik,katarzyna.wojcik@example.org,46,Poland,viewer
+Layla Nasser,layla.nasser@example.net,27,Jordan,user
+Ethan Clarke,ethan.clarke@example.com,61,Canada,user
+Solongo Baatar,solongo.baatar@example.org,22,Mongolia,editor
+Tiago Ferreira,tiago.ferreira@example.net,39,Portugal,user
+Rohan Desai,rohan.desai@example.com,55,India,viewer
+Ingrid Solberg,ingrid.solberg@example.org,70,Norway,user
