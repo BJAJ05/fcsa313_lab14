@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/bjaj/Uni/4A/F.CSA313/fcsa313_lab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bjaj/Uni/4A/F.CSA313/fcsa313_lab14
+configfile: pyproject.toml
+collecting ... collected 27 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_when_at_sign_is_missing[empty-string] PASSED [  3%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_when_at_sign_is_missing[missing-at-sign] PASSED [  7%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_when_at_sign_is_missing[invalid-email-without-at] PASSED [ 11%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_test_com_domain[blocked-test-domain] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_test_com_domain[blocked-admin-address] PASSED [ 18%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_test_com_domain[blocked-domain-with-empty-local-part] PASSED [ 22%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_allowed_email[normal-email] PASSED [ 25%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_allowed_email[gmail-address] PASSED [ 29%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_allowed_email[subdomain-of-test-com] PASSED [ 33%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_when_at_sign_is_at_end PASSED [ 37%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_type_error_for_none_input PASSED [ 40%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_type_error_for_integer_input PASSED [ 44%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_when_length_is_below_8[empty-password] PASSED [ 48%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_when_length_is_below_8[three-characters] PASSED [ 51%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_when_length_is_below_8[seven-digit-characters] PASSED [ 55%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_when_length_is_below_8[seven-mixed-characters] PASSED [ 59%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_length_7_boundary PASSED [ 62%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_length_8_boundary PASSED [ 66%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_expected_result_for_length_8[letters-and-digits] PASSED [ 70%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_expected_result_for_length_8[digits-only] PASSED [ 74%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_expected_result_for_length_8[letters-only] PASSED [ 77%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_expected_result_for_length_8[symbols-only] PASSED [ 81%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_when_password_has_letters_and_digits PASSED [ 85%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_when_password_has_only_letters PASSED [ 88%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_when_password_has_only_digits PASSED [ 92%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_type_error_for_none_input PASSED [ 96%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_type_error_for_integer_input PASSED [100%]
+
+============================== 27 passed in 0.04s ==============================
